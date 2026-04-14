@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspiration Multi Activity Studio | Kolkata</title>
+<meta name="description" content="Kolkata's premier kids activity studio at Emami City, Jessore Road. Dance, Yoga, Chess, Guitar, Abacus, Phonics, Zumba & Shlok classes for children.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --navy:#0C1F4A;--navy2:#142659;--amber:#F59E0B;--amber2:#FBBF24;
+  --coral:#F4622A;--sky:#0EA5E9;--green:#22C55E;--soft:#FFF8EF;
+  --white:#FFFFFF;--grey1:#F8F9FC;--grey2:#E9ECF4;--grey3:#9AA4BB;
+  --text:#1A2540;--text2:#4A5578;
+  --shadow-sm:0 2px 12px rgba(12,31,74,.07);
+  --shadow-md:0 8px 32px rgba(12,31,74,.12);
+  --shadow-lg:0 20px 60px rgba(12,31,74,.16);
+}
+body{font-family:'Outfit',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{font-family:'Outfit',sans-serif;cursor:pointer;border:none}
+
+.container{max-width:1160px;margin:0 auto;padding:0 32px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);padding:5px 14px;border-radius:50px;margin-bottom:16px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);font-weight:800;color:var(--navy);line-height:1.2;letter-spacing:-.5px}
+.section-sub{font-size:17px;color:var(--text2);line-height:1.75;font-weight:400;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;border-radius:50px;padding:13px 28px;transition:all .22s ease;cursor:pointer}
+.btn-primary{background:var(--amber);color:var(--navy)}
+.btn-primary:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.4)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-outline:hover{background:var(--navy);color:var(--white);transform:translateY(-2px)}
+.btn-white{background:var(--white);color:var(--navy)}
+.btn-white:hover{background:var(--soft);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+
+/* TOP BAR */
+.topbar{background:var(--navy);padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.topbar-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:rgba(255,255,255,.7)}
+.topbar-item a{color:var(--amber2);font-weight:700;transition:color .2s}
+.topbar-item a:hover{color:#fff}
+.topbar-right{display:flex;gap:20px;align-items:center}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--grey2);box-shadow:var(--shadow-sm)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav-logo img{height:48px}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text2);padding:8px 14px;border-radius:8px;transition:all .18s}
+.nav-links a:hover{color:var(--navy);background:var(--grey1)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-phone{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--navy)}
+.nav-phone .ph-icon{width:32px;height:32px;background:rgba(245,158,11,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.nav-hamburger span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+.mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);z-index:300;flex-direction:column;padding:32px;overflow-y:auto}
+.mobile-nav.open{display:flex}
+.mobile-nav-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.mobile-close{font-size:24px;cursor:pointer;color:var(--text2);background:var(--grey1);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:none}
+.mobile-nav-links{list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:32px}
+.mobile-nav-links a{display:block;font-size:20px;font-weight:700;color:var(--navy);padding:14px 0;border-bottom:1px solid var(--grey2)}
+.mobile-nav-footer{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,#162d6e 50%,#0e2257 100%);min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 0 60px}
+.hero-deco{position:absolute;inset:0;pointer-events:none}
+.hero-circle{position:absolute;border-radius:50%;opacity:.06}
+.hc1{width:700px;height:700px;background:var(--amber);top:-200px;right:-150px}
+.hc2{width:400px;height:400px;background:var(--sky);bottom:-100px;left:-80px}
+.hero-grid{display:grid;grid-template-columns:1fr 460px;gap:60px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber2);margin-bottom:20px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';height:1px;width:30px;background:rgba(245,158,11,.4)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);font-weight:800;color:var(--white);line-height:1.1;letter-spacing:-1px;margin-bottom:20px}
+.hero-title .hl{color:var(--amber2)}
+.hero-title .hl2{color:#7DD3FC}
+.hero-desc{font-size:17px;color:rgba(255,255,255,.7);line-height:1.75;margin-bottom:36px;max-width:520px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.hero-actions .btn{font-size:16px;padding:15px 32px}
+.hero-trust{display:flex;gap:32px;flex-wrap:wrap}
+.trust-item{display:flex;flex-direction:column;gap:2px}
+.trust-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--white);line-height:1}
+.trust-label{font-size:12px;color:rgba(255,255,255,.5);font-weight:600;letter-spacing:.5px}
+.trust-divider{width:1px;background:rgba(255,255,255,.12);align-self:stretch}
+
+/* HERO PANEL */
+.hero-panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;backdrop-filter:blur(12px)}
+.panel-heading{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.panel-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;transition:all .2s}
+.panel-item:hover{background:rgba(255,255,255,.1);border-color:rgba(245,158,11,.3);transform:translateX(3px)}
+.panel-icon{font-size:26px;flex-shrink:0}
+.panel-name{font-size:14px;font-weight:700;color:var(--white)}
+.panel-sub{font-size:11px;color:rgba(255,255,255,.45);font-weight:500}
+.panel-cta{background:var(--amber);color:var(--navy);font-weight:700;font-size:15px;padding:14px;border-radius:14px;width:100%;text-align:center;transition:all .2s;display:block}
+.panel-cta:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.4)}
+
+/* NOTICE BAR */
+.notice-bar{background:var(--soft);border-top:3px solid var(--amber);border-bottom:1px solid rgba(245,158,11,.2);padding:14px 0}
+.notice-bar .container{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;flex-wrap:wrap}
+.notice-badge{background:var(--amber);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:50px;white-space:nowrap}
+.notice-text{font-size:15px;font-weight:600;color:var(--text)}
+.notice-text a{color:var(--coral);font-weight:700}
+
+/* ACTIVITIES */
+.activities{padding:100px 0;background:var(--white)}
+.activities-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;gap:20px;flex-wrap:wrap}
+.activities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.act-card{background:var(--grey1);border:1px solid var(--grey2);border-radius:20px;padding:28px 22px 24px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+.act-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--card-accent,var(--amber));transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.act-card:hover{transform:translateY(-6px);border-color:transparent;box-shadow:var(--shadow-lg);background:var(--white)}
+.act-card:hover::after{transform:scaleX(1)}
+.act-icon-wrap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--icon-bg,rgba(245,158,11,.1))}
+.act-name{font-size:17px;font-weight:700;color:var(--navy)}
+.act-desc{font-size:13px;color:var(--text2);line-height:1.6;font-weight:400;flex:1}
+.act-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--text2);background:var(--grey2);padding:4px 10px;border-radius:50px;width:fit-content}
+.act-card[data-a="yoga"]{--card-accent:#0EA5E9;--icon-bg:rgba(14,165,233,.1)}
+.act-card[data-a="chess"]{--card-accent:#F59E0B;--icon-bg:rgba(245,158,11,.1)}
+.act-card[data-a="dance"]{--card-accent:#EC4899;--icon-bg:rgba(236,72,153,.1)}
+.act-card[data-a="abacus"]{--card-accent:#22C55E;--icon-bg:rgba(34,197,94,.1)}
+.act-card[data-a="guitar"]{--card-accent:#8B5CF6;--icon-bg:rgba(139,92,246,.1)}
+.act-card[data-a="shlok"]{--card-accent:#F4622A;--icon-bg:rgba(244,98,42,.1)}
+.act-card[data-a="phonics"]{--card-accent:#0EA5E9;--icon-bg:rgba(14,165,233,.1)}
+.act-card[data-a="zumba"]{--card-accent:#EC4899;--icon-bg:rgba(236,72,153,.1)}
+
+/* WHY */
+.why{background:var(--navy);padding:100px 0;position:relative;overflow:hidden}
+.why::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.06) 0%,transparent 70%);top:-200px;right:-100px}
+.why-header{margin-bottom:52px}
+.why-header .section-title{color:var(--white)}
+.why-header .section-sub{color:rgba(255,255,255,.6);max-width:580px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:32px 28px;transition:all .25s}
+.why-card:hover{background:rgba(255,255,255,.07);border-color:rgba(245,158,11,.25);transform:translateY(-4px)}
+.why-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px}
+.why-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:10px}
+.why-card p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.75}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 0;background:var(--grey1)}
+.testimonials-header{text-align:center;max-width:600px;margin:0 auto 52px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{background:var(--white);border:1px solid var(--grey2);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .25s,transform .25s}
+.testi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.testi-stars{display:flex;gap:3px;font-size:16px}
+.testi-text{font-size:15px;color:var(--text2);line-height:1.75;font-style:italic;flex:1}
+.testi-text::before{content:'"';font-size:40px;line-height:0;color:var(--amber);vertical-align:-16px;margin-right:4px}
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--grey2)}
+.testi-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--white);flex-shrink:0}
+.testi-name{font-size:14px;font-weight:700;color:var(--navy)}
+.testi-role{font-size:12px;color:var(--grey3);font-weight:500}
+
+/* VISIT */
+.visit{padding:100px 0;background:var(--white)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.visit-map-frame{border-radius:24px;overflow:hidden;border:1px solid var(--grey2);box-shadow:var(--shadow-md);height:400px;background:var(--grey1);position:relative}
+.map-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8ecf4,#d8dff0);gap:16px}
+.map-pin-icon{font-size:52px}
+.map-details{text-align:center;padding:0 24px}
+.map-details h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.map-details p{font-size:14px;color:var(--text2);line-height:1.6}
+.map-open-btn{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:var(--white);font-size:13px;font-weight:700;padding:10px 22px;border-radius:50px;margin-top:12px;transition:all .2s}
+.map-open-btn:hover{background:var(--navy2);transform:translateY(-2px)}
+.visit-info{display:flex;flex-direction:column;gap:24px}
+.visit-address-card{background:var(--grey1);border:1px solid var(--grey2);border-radius:20px;padding:28px}
+.visit-address-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--grey2)}
+.detail-row{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--grey2)}
+.detail-row:last-child{border-bottom:none}
+.detail-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(245,158,11,.1)}
+.detail-text .lbl{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--grey3);margin-bottom:3px}
+.detail-text .val{font-size:15px;font-weight:600;color:var(--navy);line-height:1.45}
+.detail-text .val a{color:var(--coral);font-weight:700}
+.detail-text .val a:hover{text-decoration:underline}
+.hours-card{background:var(--navy);border-radius:20px;padding:28px}
+.hours-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:20px}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+.hours-row:last-child{border-bottom:none}
+.hours-day{color:rgba(255,255,255,.6);font-weight:500}
+.hours-time{color:var(--white);font-weight:700}
+.hours-time.closed{color:rgba(255,255,255,.3)}
+.hours-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:50px;background:rgba(34,197,94,.2);color:#4ade80;letter-spacing:.5px}
+
+/* CONTACT */
+.contact{padding:100px 0;background:var(--soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.contact-left h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:12px}
+.contact-left p{font-size:16px;color:var(--text2);line-height:1.75;margin-bottom:32px}
+.quick-contacts{display:flex;flex-direction:column;gap:12px}
+.qc-item{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--grey2);border-radius:14px;padding:16px 20px;transition:all .2s}
+.qc-item:hover{border-color:var(--amber);box-shadow:var(--shadow-sm)}
+.qc-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.qc-lbl{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--grey3);margin-bottom:2px}
+.qc-val{font-size:16px;font-weight:700;color:var(--navy)}
+.form-card{background:var(--white);border:1px solid var(--grey2);border-radius:24px;padding:40px;box-shadow:var(--shadow-md)}
+.form-card h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.form-intro{font-size:14px;color:var(--text2);margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--grey2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.form-group label{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text2)}
+.form-group input,.form-group select,.form-group textarea{font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;color:var(--text);background:var(--grey1);border:1.5px solid var(--grey2);border-radius:10px;padding:12px 16px;outline:none;transition:border-color .18s,box-shadow .18s,background .18s;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--amber);background:var(--white);box-shadow:0 0 0 3px rgba(245,158,11,.1)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{width:100%;padding:15px;background:var(--navy);color:var(--white);border-radius:10px;font-size:16px;font-weight:700;transition:all .22s;margin-top:6px}
+.form-submit:hover{background:var(--navy2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(12,31,74,.3)}
+.form-note{text-align:center;font-size:12px;color:var(--grey3);margin-top:12px;font-weight:500}
+
+/* FOOTER */
+.footer{background:#080F26;color:rgba(255,255,255,.55);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand img{height:50px;margin-bottom:16px;filter:brightness(1.15)}
+.footer-brand p{font-size:14px;line-height:1.75;max-width:280px;margin-bottom:20px}
+.footer-socials{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;transition:all .2s;cursor:pointer;color:rgba(255,255,255,.7)}
+.social-btn:hover{background:var(--amber);border-color:var(--amber);color:var(--navy);transform:translateY(-2px)}
+.footer-col h4{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{font-size:14px;color:rgba(255,255,255,.5);transition:color .18s;font-weight:500}
+.footer-col ul a:hover{color:var(--amber2)}
+.footer-bottom{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-bottom p{font-size:13px}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{font-size:13px;color:rgba(255,255,255,.35);transition:color .18s}
+.footer-bottom-links a:hover{color:var(--amber2)}
+
+/* FLOATING CTA */
+.floating-cta{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:14px 24px;z-index:150;gap:12px;border-top:2px solid var(--amber)}
+.fcta-phone{display:flex;align-items:center;gap:8px;color:var(--white);font-size:15px;font-weight:700;flex:1}
+
+/* SCROLL ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger>*:nth-child(1){transition-delay:0s}
+.stagger>*:nth-child(2){transition-delay:.08s}
+.stagger>*:nth-child(3){transition-delay:.16s}
+.stagger>*:nth-child(4){transition-delay:.24s}
+.stagger>*:nth-child(5){transition-delay:.32s}
+.stagger>*:nth-child(6){transition-delay:.40s}
+.stagger>*:nth-child(7){transition-delay:.48s}
+.stagger>*:nth-child(8){transition-delay:.56s}
+
+/* GALLERY */
+.gallery{padding:100px 0;background:var(--white)}
+.gallery-header{text-align:center;max-width:640px;margin:0 auto 52px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.gallery-item{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;background:var(--grey2)}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-item:nth-child(4){grid-column:span 2}
+.gallery-img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gallery-item:hover .gallery-img{transform:scale(1.06)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,31,74,.5) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+/* Placeholder tiles for empty slots */
+.gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--grey1);border:2px dashed var(--grey2);border-radius:16px;color:var(--grey3)}
+.gallery-placeholder .ph-icon{font-size:36px;opacity:.5}
+.gallery-placeholder .ph-text{font-size:12px;font-weight:700;letter-spacing:.5px;text-align:center;padding:0 12px}
+/* Lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:500;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox-close{position:absolute;top:20px;right:24px;font-size:32px;color:rgba(255,255,255,.8);cursor:pointer;background:none;border:none;line-height:1;transition:color .2s}
+.lightbox-close:hover{color:#fff}
+.lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:24px;width:50px;height:50px;border-radius:50%;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center}
+.lightbox-prev{left:16px}
+.lightbox-next{right:16px}
+.lightbox-prev:hover,.lightbox-next:hover{background:rgba(255,255,255,.2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--white);padding:14px 28px;border-radius:50px;font-size:14px;font-weight:700;box-shadow:var(--shadow-lg);border:1px solid rgba(245,158,11,.3);opacity:0;transition:all .3s;z-index:1000;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .activities-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{display:none}
+  .hero{min-height:auto;padding:80px 0 60px}
+}
+@media(max-width:768px){
+  .container{padding:0 20px}
+  .topbar{display:none}
+  .nav-links,.nav-phone{display:none}
+  .nav-hamburger{display:flex}
+  .activities-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .why-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .visit-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .form-row{grid-template-columns:1fr}
+  .floating-cta{display:flex}
+  .footer{padding-bottom:80px}
+  .hero-trust{gap:20px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+@media(max-width:768px){
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .gallery-item:nth-child(4){grid-column:span 2}
+  .lightbox-prev{left:6px}
+  .lightbox-next{right:6px}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(4){grid-column:span 1}
+}
+@media(max-width:480px){
+  .activities-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form-card{padding:24px 20px}
+  .hero-title{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-item">
+      <span>📍</span>
+      506, Commercial Tower, Emami City, 2 Jessore Road, Kolkata – 700028
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-item"><span>📞</span> Asha Dhanuka: <a href="tel:+919831661411">+91 98316 61411</a></div>
+      <div class="topbar-item"><span>📞</span> Preeti Jain: <a href="tel:+919831615043">+91 98316 15043</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a class="nav-logo" href="#"><img src="Inspiration_MAC_Logo.png" alt="Inspiration Multi Activity Studio"></a>
+    <ul class="nav-links">
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-phone">
+        <div class="ph-icon">📞</div>
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <a href="tel:+919831661411" style="color:var(--navy);font-size:13px">+91 98316 61411</a>
+          <a href="tel:+919831615043" style="color:var(--navy);font-size:13px">+91 98316 15043</a>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary">Enroll Now →</a>
+    </div>
+    <div class="nav-hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <img src="Inspiration_MAC_Logo.png" alt="Logo" style="height:44px">
+    <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  </div>
+  <ul class="mobile-nav-links">
+    <li><a href="#activities" onclick="closeMobileNav()">Activities</a></li>
+    <li><a href="#why" onclick="closeMobileNav()">Why Us</a></li>
+    <li><a href="#testimonials" onclick="closeMobileNav()">Reviews</a></li>
+    <li><a href="#gallery" onclick="closeMobileNav()">Gallery</a></li>
+    <li><a href="#visit" onclick="closeMobileNav()">Visit Us</a></li>
+    <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+  </ul>
+  <div class="mobile-nav-footer">
+    <a href="tel:+919831661411" class="btn btn-outline" style="justify-content:center">📞 Asha: +91 98316 61411</a>
+    <a href="tel:+919831615043" class="btn btn-outline" style="justify-content:center">📞 Preeti: +91 98316 15043</a>
+    <a href="#contact" class="btn btn-primary" onclick="closeMobileNav()" style="justify-content:center">Enroll Now →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-deco">
+    <div class="hero-circle hc1"></div>
+    <div class="hero-circle hc2"></div>
+  </div>
+  <div class="container" style="width:100%">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Kolkata's Premier Kids Activity Studio</div>
+        <h1 class="hero-title">Where Every<br>Child's <span class="hl">Talent</span><br><span class="hl2">Truly Begins</span></h1>
+        <p class="hero-desc">A vibrant, professionally-run activity studio at Emami City offering 8 carefully designed programmes — from dance and guitar to yoga, chess, abacus and more for children aged 4 and above.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Enroll Your Child →</a>
+          <a href="#activities" class="btn btn-white">Explore Activities</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><div class="trust-num">500+</div><div class="trust-label">Happy Enrolments</div></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><div class="trust-num">8</div><div class="trust-label">Programmes</div></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><div class="trust-num">Expert</div><div class="trust-label">Certified Trainers</div></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><div class="trust-num">Ages 4+</div><div class="trust-label">All Welcome</div></div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-heading">✦ All Programmes</div>
+        <div class="panel-grid">
+          <div class="panel-item"><div class="panel-icon">🤸</div><div><div class="panel-name">Yoga</div><div class="panel-sub">Balance & Wellness</div></div></div>
+          <div class="panel-item"><div class="panel-icon">♟️</div><div><div class="panel-name">Chess</div><div class="panel-sub">Strategy & Focus</div></div></div>
+          <div class="panel-item"><div class="panel-icon">💃</div><div><div class="panel-name">Dance</div><div class="panel-sub">Expression & Rhythm</div></div></div>
+          <div class="panel-item"><div class="panel-icon">🧮</div><div><div class="panel-name">Abacus</div><div class="panel-sub">Speed Maths</div></div></div>
+          <div class="panel-item"><div class="panel-icon">🎸</div><div><div class="panel-name">Guitar</div><div class="panel-sub">Music & Creativity</div></div></div>
+          <div class="panel-item"><div class="panel-icon">🕉️</div><div><div class="panel-name">Shlok & Mantras</div><div class="panel-sub">Culture & Roots</div></div></div>
+          <div class="panel-item"><div class="panel-icon">📣</div><div><div class="panel-name">Phonics</div><div class="panel-sub">Language & Reading</div></div></div>
+          <div class="panel-item"><div class="panel-icon">🎵</div><div><div class="panel-name">Zumba</div><div class="panel-sub">Fitness & Energy</div></div></div>
+        </div>
+        <a href="#contact" class="panel-cta">Book a Free Trial Class →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE BAR -->
+<div class="notice-bar">
+  <div class="container">
+    <span class="notice-badge">New Admissions Open</span>
+    <span class="notice-text">Summer batch 2025 now enrolling — limited seats per batch. <a href="#contact">Enquire today →</a></span>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<section class="activities" id="activities">
+  <div class="container">
+    <div class="activities-header">
+      <div>
+        <div class="tag">🎯 Our Programmes</div>
+        <h2 class="section-title">8 Activities, Infinite Possibilities</h2>
+        <p class="section-sub" style="max-width:520px">Each programme is designed by domain experts and conducted in small, personalised batches so every child receives individual attention.</p>
+      </div>
+      <a href="#contact" class="btn btn-outline" style="white-space:nowrap;flex-shrink:0">Enquire About Admission →</a>
+    </div>
+    <div class="activities-grid stagger">
+      <div class="act-card fade-up" data-a="yoga"><div class="act-icon-wrap">🤸</div><div class="act-name">Yoga</div><div class="act-desc">Builds flexibility, body awareness, breath control, and a calm focused mind. Suitable for children and adults alike.</div><div class="act-badge">All Ages</div></div>
+      <div class="act-card fade-up" data-a="chess"><div class="act-icon-wrap">♟️</div><div class="act-name">Chess</div><div class="act-desc">Develops logical thinking, concentration, and decision-making through structured play and competitive practice.</div><div class="act-badge">Ages 6+</div></div>
+      <div class="act-card fade-up" data-a="dance"><div class="act-icon-wrap">💃</div><div class="act-name">Dance</div><div class="act-desc">Nurtures self-expression, coordination, and stage confidence through classical and contemporary dance forms.</div><div class="act-badge">Ages 4+</div></div>
+      <div class="act-card fade-up" data-a="abacus"><div class="act-icon-wrap">🧮</div><div class="act-name">Abacus</div><div class="act-desc">Improves mental arithmetic speed, memory, and concentration using the proven abacus-based learning method.</div><div class="act-badge">Ages 5+</div></div>
+      <div class="act-card fade-up" data-a="guitar"><div class="act-icon-wrap">🎸</div><div class="act-name">Guitar</div><div class="act-desc">From beginner chords to full songs — structured training in western and Indian styles by professional musicians.</div><div class="act-badge">Ages 6+</div></div>
+      <div class="act-card fade-up" data-a="shlok"><div class="act-icon-wrap">🕉️</div><div class="act-name">Shlok & Mantras</div><div class="act-desc">Connects children to their cultural heritage through Sanskrit shlokas, mantras, and India's rich oral tradition.</div><div class="act-badge">Ages 4+</div></div>
+      <div class="act-card fade-up" data-a="phonics"><div class="act-icon-wrap">📣</div><div class="act-name">Phonics</div><div class="act-desc">Establishes a strong English language foundation through phonemic awareness, reading readiness, and fluency.</div><div class="act-badge">Ages 3–7</div></div>
+      <div class="act-card fade-up" data-a="zumba"><div class="act-icon-wrap">🎵</div><div class="act-name">Zumba</div><div class="act-desc">High-energy, music-driven fitness dance that builds stamina, coordination, and a lifelong love of movement. Open to all ages.</div><div class="act-badge">All Ages</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-header">
+      <div class="tag" style="background:rgba(245,158,11,.1);color:var(--amber2)">💛 Why Inspiration MAC</div>
+      <h2 class="section-title">What Sets Us Apart</h2>
+      <p class="section-sub">We're not a tuition centre with activities on the side. We are a dedicated, full-time activity studio built entirely around children's holistic growth.</p>
+    </div>
+    <div class="why-grid stagger">
+      <div class="why-card fade-up"><div class="why-icon" style="background:rgba(245,158,11,.1)">🏆</div><h3>Certified Expert Trainers</h3><p>Every instructor is professionally trained and certified in their discipline — not a generalist tutor. Your child learns from the best in the field.</p></div>
+      <div class="why-card fade-up"><div class="why-icon" style="background:rgba(14,165,233,.1)">👥</div><h3>Small Batch Sizes</h3><p>We deliberately keep batches small so every child receives proper individual attention, feedback, and encouragement — not just a crowd experience.</p></div>
+      <div class="why-card fade-up"><div class="why-icon" style="background:rgba(34,197,94,.1)">🛡️</div><h3>Safe & Supervised</h3><p>Located in the premium Emami City complex. Clean, air-conditioned spaces with CCTV monitoring and responsible supervision at all times.</p></div>
+      <div class="why-card fade-up"><div class="why-icon" style="background:rgba(244,98,42,.1)">📈</div><h3>Structured Progression</h3><p>Curriculum-based learning with regular assessments, showcase events, and parent progress updates so you always know how your child is growing.</p></div>
+      <div class="why-card fade-up"><div class="why-icon" style="background:rgba(139,92,246,.1)">🌈</div><h3>Holistic Development</h3><p>From cognitive skills (chess, abacus) to physical (yoga, dance) to creative (guitar) — we nurture every dimension of a child's potential.</p></div>
+      <div class="why-card fade-up"><div class="why-icon" style="background:rgba(245,158,11,.1)">📍</div><h3>Conveniently Located</h3><p>At the heart of Emami City, Jessore Road — easily accessible from North Kolkata, Dum Dum, and surrounding areas with ample parking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="tag" style="margin:0 auto 16px">⭐ Parent Reviews</div>
+      <h2 class="section-title" style="text-align:center">What Parents Are Saying</h2>
+      <p class="section-sub" style="text-align:center">Real feedback from families whose children train with us.</p>
+    </div>
+    <div class="testimonials-grid stagger">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">My daughter has been attending dance and yoga classes for 6 months and the change in her confidence and posture is remarkable. The trainers are genuinely caring and highly skilled.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#F59E0B,#F4622A)">P</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Parent of 7-year-old · Dance & Yoga</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">The abacus programme here is exceptional. Within 3 months my son's mental maths speed improved dramatically. Small batch sizes mean the teacher genuinely knows each child.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#0EA5E9,#8B5CF6)">R</div>
+          <div><div class="testi-name">Rahul Banerjee</div><div class="testi-role">Parent of 9-year-old · Abacus</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">A safe, well-managed, and genuinely inspiring place. The Shlok & Mantras class has beautifully connected my child with our culture. I highly recommend it to every parent in Kolkata.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#22C55E,#0EA5E9)">A</div>
+          <div><div class="testi-name">Ananya Dutta</div><div class="testi-role">Parent of 5-year-old · Shlok & Phonics</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <div class="tag">📸 Gallery</div>
+      <h2 class="section-title">Life at Inspiration MAC</h2>
+      <p class="section-sub">A glimpse into our classes, events, and the energy that makes our studio special.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- PHOTO SLOT 1 (large, top-left, spans 2×2) -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 1<br>Replace with your image</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 2 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 2</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 3 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 3</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 4 (wide, spans 2 columns) -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 4 (wide)</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 5 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 5</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 6 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 6</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 7 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 7</div>
+        </div>
+      </div>
+      <!-- PHOTO SLOT 8 -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🖼️</div>
+          <div class="ph-text">Photo 8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-prev" onclick="lightboxNav(-1)">‹</button>
+  <img id="lightboxImg" src="" alt="Gallery image">
+  <button class="lightbox-next" onclick="lightboxNav(1)">›</button>
+</div>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="tag">📍 Find Us</div>
+    <h2 class="section-title" style="margin-bottom:8px">Visit Our Studio</h2>
+    <p class="section-sub" style="margin-bottom:52px">We're inside the Emami City complex — a modern, safe, and well-connected commercial hub on Jessore Road, Kolkata.</p>
+    <div class="visit-grid">
+      <div class="visit-map-frame">
+        <div class="map-placeholder">
+          <div class="map-pin-icon">📌</div>
+          <div class="map-details">
+            <h4>Inspiration Multi Activity Studio</h4>
+            <p>506, Commercial Tower<br>Emami City, 2 Jessore Road<br>Kolkata – 700028</p>
+            <a href="https://maps.google.com/?q=506+Commercial+Tower+Emami+City+Jessore+Road+Kolkata+700028" target="_blank" class="map-open-btn">🗺️ Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+      <div class="visit-info">
+        <div class="visit-address-card">
+          <h3>Studio Details</h3>
+          <div class="detail-row">
+            <div class="detail-icon">📍</div>
+            <div class="detail-text"><div class="lbl">Address</div><div class="val">506, Commercial Tower, Emami City,<br>2 Jessore Road, Kolkata – 700028</div></div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">📞</div>
+            <div class="detail-text"><div class="lbl">Phone / WhatsApp</div><div class="val"><a href="tel:+919831661411">Asha Dhanuka: +91 98316 61411</a><br><a href="tel:+919831615043">Preeti Jain: +91 98316 15043</a></div></div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">🏢</div>
+            <div class="detail-text"><div class="lbl">Landmark</div><div class="val">Inside Emami City Complex, Jessore Road</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="tag">✉️ Get In Touch</div>
+        <h2>Ready to Enrol<br>Your Child?</h2>
+        <p>Fill in the enquiry form and our team will contact you within 24 hours to discuss the right programme, batch timing, and fee details for your child.</p>
+        <div class="quick-contacts">
+          <a href="tel:+919831661411" class="qc-item" style="text-decoration:none">
+            <div class="qc-icon" style="background:rgba(245,158,11,.1)">📞</div>
+            <div>
+              <div class="qc-lbl">Call or WhatsApp — Asha Dhanuka</div>
+              <div class="qc-val">+91 98316 61411</div>
+            </div>
+          </a>
+          <a href="tel:+919831615043" class="qc-item" style="text-decoration:none">
+            <div class="qc-icon" style="background:rgba(245,158,11,.1)">📞</div>
+            <div>
+              <div class="qc-lbl">Call or WhatsApp — Preeti Jain</div>
+              <div class="qc-val">+91 98316 15043</div>
+            </div>
+          </a>
+          <div class="qc-item">
+            <div class="qc-icon" style="background:rgba(14,165,233,.1)">📍</div>
+            <div><div class="qc-lbl">Studio Address</div><div class="qc-val" style="font-size:14px">506, Commercial Tower, Emami City,<br>2 Jessore Road, Kolkata – 700028</div></div>
+          </div>
+          <div class="qc-item">
+            <div class="qc-icon" style="background:rgba(139,92,246,.1)">🎁</div>
+            <div><div class="qc-lbl">Free Trial</div><div class="qc-val" style="font-size:14px">First demo class is completely free — no commitment required</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="form-card">
+          <h3>Send an Enquiry</h3>
+          <p class="form-intro">We'll respond within 24 hours with programme details and batch availability.</p>
+          <div class="form-row">
+            <div class="form-group"><label for="parentName">Parent's Name *</label><input type="text" id="parentName" placeholder="Your full name" required></div>
+            <div class="form-group"><label for="phone">Phone / WhatsApp *</label><input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="childAge">Child's Age *</label><input type="text" id="childAge" placeholder="e.g. 7 years"></div>
+            <div class="form-group">
+              <label for="activity">Programme Interested In *</label>
+              <select id="activity">
+                <option value="">Select a programme…</option>
+                <option>Yoga</option><option>Chess</option><option>Dance</option>
+                <option>Abacus</option><option>Guitar</option>
+                <option>Shlok &amp; Mantras</option><option>Phonics</option>
+                <option>Zumba</option><option>Multiple Programmes</option>
+                <option>Not Sure — Please Guide Me</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label for="message">Message (Optional)</label><textarea id="message" placeholder="Any questions, preferred batch times, or anything else…"></textarea></div>
+          <button class="form-submit" onclick="handleSubmit()">Submit Enquiry →</button>
+          <p class="form-note">🔒 Your details are kept confidential and used only to respond to your enquiry.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Inspiration_MAC_Logo.png" alt="Inspiration MAC">
+        <p>A dedicated multi-activity studio helping children in Kolkata discover their talents and build life skills through expert-led programmes in a nurturing, safe environment.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">in</a>
+          <a href="tel:+919831661411" class="social-btn" title="WhatsApp">w</a>
+          <a href="https://maps.google.com/?q=Emami+City+Jessore+Road+Kolkata+700028" target="_blank" class="social-btn" title="Google Maps">📍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="#activities">Yoga</a></li><li><a href="#activities">Chess</a></li>
+          <li><a href="#activities">Dance</a></li><li><a href="#activities">Abacus</a></li>
+          <li><a href="#activities">Guitar</a></li><li><a href="#activities">Phonics</a></li>
+          <li><a href="#activities">Shlok & Mantras</a></li><li><a href="#activities">Zumba</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#testimonials">Parent Reviews</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#visit">Visit the Studio</a></li>
+          <li><a href="#contact">Free Trial Class</a></li>
+          <li><a href="#contact">Admissions 2025</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919831661411">Asha: +91 98316 61411</a></li>
+          <li><a href="tel:+919831615043">Preeti: +91 98316 15043</a></li>
+          <li><a href="#visit">506, Commercial Tower</a></li>
+          <li><a href="#visit">Emami City, 2 Jessore Rd</a></li>
+          <li><a href="#visit">Kolkata – 700028</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Inspiration Multi Activity Studio. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#contact">Enquiries</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING MOBILE CTA -->
+<div class="floating-cta">
+  <div style="display:flex;flex-direction:column;gap:2px;flex:1">
+    <a href="tel:+919831661411" class="fcta-phone" style="font-size:13px"><span>📞</span> Asha: +91 98316 61411</a>
+    <a href="tel:+919831615043" class="fcta-phone" style="font-size:13px"><span>📞</span> Preeti: +91 98316 15043</a>
+  </div>
+  <a href="#contact" class="btn btn-primary" style="padding:11px 22px;font-size:14px">Enroll Now</a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function openMobileNav(){document.getElementById('mobileNav').classList.add('open');document.body.style.overflow='hidden'}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.body.style.overflow=''}
+
+// Gallery lightbox
+let lightboxImages = [];
+let lightboxIndex = 0;
+
+function initGallery(){
+  const items = document.querySelectorAll('.gallery-item');
+  items.forEach((item, i) => {
+    const img = item.querySelector('img.gallery-img');
+    if(img){
+      lightboxImages.push(img.src);
+      item.addEventListener('click', () => openLightbox(lightboxImages.indexOf(img.src)));
+    }
+  });
+}
+
+function openLightbox(index){
+  if(lightboxImages.length === 0) return;
+  lightboxIndex = index;
+  document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lightboxNav(dir){
+  lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+  document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+}
+
+document.addEventListener('keydown', e => {
+  if(document.getElementById('lightbox').classList.contains('open')){
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') lightboxNav(1);
+    if(e.key === 'ArrowLeft') lightboxNav(-1);
+  }
+});
+
+document.getElementById('lightbox').addEventListener('click', e => {
+  if(e.target === e.currentTarget) closeLightbox();
+});
+
+initGallery();
+
+function handleSubmit(){
+  const n=document.getElementById('parentName').value.trim();
+  const p=document.getElementById('phone').value.trim();
+  if(!n||!p){showToast('⚠️ Please fill in your name and phone number.');return}
+  showToast("✅ Enquiry submitted! We'll call you within 24 hours.");
+  setTimeout(()=>{
+    ['parentName','phone','childAge','message'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('activity').value='';
+  },500);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  navLinks.forEach(a=>{
+    a.style.color='';
+    if(a.getAttribute('href')==='#'+cur)a.style.color='var(--navy)';
+  });
+},{passive:true});
+</script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA41uOXhJ6wS-RUUJ7vbww4s220zbbTrLU",
+    authDomain: "inspiration-studio-8e94e.firebaseapp.com",
+    projectId: "inspiration-studio-8e94e",
+    storageBucket: "inspiration-studio-8e94e.firebasestorage.app",
+    messagingSenderId: "331211872520",
+    appId: "1:331211872520:web:65f61400117a9cb80634bd",
+    measurementId: "G-L09W9VZVM6"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+</body>
+</html>
